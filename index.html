@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Alex Morgan is a design engineer building calm, accessible software for complex research, climate, and infrastructure work.">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>Alex Morgan — Design Engineer</title>
+  <style>
+    :root {
+      --paper: #f4f1e8;
+      --paper-deep: #e9e4d8;
+      --ink: #191916;
+      --muted: #5c5c53;
+      --accent: #b83a25;
+      --rule: #c9c4b8;
+      --display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      --body: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
+      --measure: 1320px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--accent) var(--paper);
+      scrollbar-width: thin;
+    }
+
+    body {
+      min-width: 320px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      border-radius: 0;
+      color: inherit;
+      font: inherit;
+    }
+
+    a,
+    button,
+    summary {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 14px;
+      transform: translateY(-160%);
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--ink);
+      background: var(--paper);
+    }
+
+    .nav {
+      display: flex;
+      width: min(100%, var(--measure));
+      min-height: 72px;
+      margin: 0 auto;
+      padding: 16px 32px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      flex-shrink: 0;
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nav-links .nav-contact {
+      border-bottom-color: var(--ink);
+    }
+
+    main,
+    .site-footer {
+      width: min(100%, var(--measure));
+      margin: 0 auto;
+      padding-right: 32px;
+      padding-left: 32px;
+    }
+
+    .hero {
+      display: grid;
+      padding: 76px 0 64px;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .hero-main {
+      grid-column: 1 / 10;
+    }
+
+    .hero-kicker {
+      display: flex;
+      margin-bottom: 30px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .signal-square {
+      width: 9px;
+      height: 9px;
+      flex-shrink: 0;
+      background: var(--accent);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--display);
+      font-weight: 500;
+    }
+
+    h1 {
+      max-width: 940px;
+      font-size: clamp(56px, 7.4vw, 104px);
+      letter-spacing: -0.055em;
+      line-height: 0.96;
+    }
+
+    h1 em {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .hero-summary {
+      max-width: 650px;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      margin-top: 34px;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .primary-link,
+    .secondary-button {
+      display: inline-flex;
+      min-height: 48px;
+      padding: 12px 18px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      font-size: 14px;
+      font-weight: 750;
+      line-height: 1.3;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .primary-link {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .primary-link:hover,
+    .secondary-button:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fffaf0;
+    }
+
+    .text-link {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .text-link:hover {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-aside {
+      display: flex;
+      grid-column: 10 / 13;
+      padding-left: 28px;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 1px solid var(--rule);
+    }
+
+    .aside-block + .aside-block {
+      margin-top: 36px;
+    }
+
+    .aside-title,
+    .detail-block h3,
+    .capabilities h3 {
+      font-family: var(--body);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .aside-block p {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .aside-block p strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .availability {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .availability .signal-square {
+      margin-top: 7px;
+    }
+
+    .section {
+      display: grid;
+      padding: 72px 0;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      border-bottom: 1px solid var(--ink);
+      scroll-margin-top: 92px;
+    }
+
+    .section-label {
+      grid-column: 1 / 3;
+    }
+
+    .section-number {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .section-label h2 {
+      font-size: 34px;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+    }
+
+    .section-content {
+      min-width: 0;
+      grid-column: 3 / 13;
+    }
+
+    .about-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+      gap: 52px;
+    }
+
+    .about-lead {
+      max-width: 760px;
+      margin-bottom: 28px;
+      font-family: var(--display);
+      font-size: clamp(30px, 3.2vw, 44px);
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+
+    .about-copy p {
+      max-width: 68ch;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .about-copy p + p {
+      margin-top: 16px;
+    }
+
+    .capabilities {
+      padding-top: 16px;
+      border-top: 2px solid var(--ink);
+    }
+
+    .capability-list {
+      margin-top: 12px;
+      list-style: none;
+    }
+
+    .capability-list li {
+      display: grid;
+      padding: 13px 0;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 1.45;
+    }
+
+    .capability-list span {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .toolkit {
+      display: grid;
+      margin-top: 38px;
+      padding-top: 20px;
+      grid-template-columns: 150px 1fr;
+      gap: 20px;
+      border-top: 1px solid var(--rule);
+      font-size: 14px;
+    }
+
+    .toolkit strong {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .toolkit p {
+      color: var(--muted);
+    }
+
+    .project-list,
+    .experience-list {
+      border-top: 1px solid var(--ink);
+    }
+
+    .project {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .project summary {
+      display: grid;
+      padding: 26px 0;
+      grid-template-columns: 42px minmax(0, 1fr) 70px 24px;
+      gap: 16px;
+      align-items: start;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .project summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .project summary::marker {
+      content: "";
+    }
+
+    .project-number {
+      padding-top: 7px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .project-title {
+      display: block;
+      font-family: var(--display);
+      font-size: 34px;
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      transition: color 160ms ease;
+    }
+
+    .project-summary {
+      display: block;
+      max-width: 680px;
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .project-year {
+      padding-top: 7px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: right;
+    }
+
+    .summary-plus {
+      position: relative;
+      width: 20px;
+      height: 20px;
+      margin-top: 5px;
+    }
+
+    .summary-plus::before,
+    .summary-plus::after {
+      position: absolute;
+      top: 9px;
+      left: 2px;
+      width: 16px;
+      height: 2px;
+      background: var(--ink);
+      content: "";
+      transition: transform 160ms ease, opacity 160ms ease;
+    }
+
+    .summary-plus::after {
+      transform: rotate(90deg);
+    }
+
+    .project[open] .summary-plus::after {
+      transform: rotate(0deg);
+      opacity: 0;
+    }
+
+    .project summary:hover .project-title,
+    .project[open] .project-title {
+      color: var(--accent);
+    }
+
+    .project-detail {
+      display: grid;
+      padding: 0 0 30px 58px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .detail-block h3 {
+      margin-bottom: 9px;
+      color: var(--ink);
+    }
+
+    .detail-block p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .project-role {
+      padding-top: 13px;
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .project-role strong {
+      color: var(--ink);
+    }
+
+    .experience-row {
+      display: grid;
+      padding: 25px 0;
+      grid-template-columns: 140px minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 26px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .experience-row time {
+      padding-top: 4px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .experience-row h3 {
+      font-size: 25px;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .experience-company {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .experience-row > p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .contact {
+      display: grid;
+      padding: 76px 0;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      scroll-margin-top: 92px;
+    }
+
+    .contact-intro {
+      grid-column: 1 / 8;
+    }
+
+    .contact-intro .section-number {
+      margin-bottom: 18px;
+    }
+
+    .contact-intro h2 {
+      max-width: 760px;
+      font-size: clamp(48px, 6vw, 78px);
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    .contact-intro p {
+      max-width: 580px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .contact-action {
+      display: flex;
+      grid-column: 9 / 13;
+      padding-left: 28px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      border-left: 1px solid var(--rule);
+    }
+
+    .contact-action .aside-title {
+      margin-bottom: 12px;
+    }
+
+    .email-link {
+      max-width: 100%;
+      margin-bottom: 24px;
+      overflow-wrap: anywhere;
+      border-bottom: 1px solid var(--ink);
+      font-family: var(--display);
+      font-size: 25px;
+      line-height: 1.25;
+    }
+
+    .email-link:hover {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .secondary-button {
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .contact-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .site-footer {
+      display: flex;
+      padding-top: 24px;
+      padding-bottom: 30px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .social-links a {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .social-links a:hover {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 50;
+      max-width: calc(100% - 48px);
+      padding: 13px 16px;
+      transform: translateY(12px);
+      border-left: 4px solid var(--accent);
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .toast.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 1000px) {
+      .hero-main {
+        grid-column: 1 / 9;
+      }
+
+      .hero-aside {
+        grid-column: 9 / 13;
+      }
+
+      .about-intro {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .capabilities {
+        max-width: 620px;
+      }
+
+      .project-detail {
+        padding-left: 0;
+      }
+
+      .contact-intro {
+        grid-column: 1 / 8;
+      }
+
+      .contact-action {
+        grid-column: 8 / 13;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        flex-wrap: wrap;
+        padding: 15px 20px 12px;
+        gap: 10px;
+      }
+
+      .brand {
+        width: 100%;
+        font-size: 22px;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      main,
+      .site-footer {
+        padding-right: 20px;
+        padding-left: 20px;
+      }
+
+      .hero {
+        display: block;
+        padding: 50px 0 44px;
+      }
+
+      h1 {
+        font-size: clamp(50px, 13vw, 76px);
+      }
+
+      .hero-summary {
+        font-size: 18px;
+      }
+
+      .hero-aside {
+        display: grid;
+        margin-top: 42px;
+        padding-top: 24px;
+        padding-left: 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        border-top: 1px solid var(--rule);
+        border-left: 0;
+      }
+
+      .aside-block + .aside-block {
+        margin-top: 0;
+      }
+
+      .section {
+        display: block;
+        padding: 50px 0;
+        scroll-margin-top: 112px;
+      }
+
+      .section-label {
+        display: flex;
+        margin-bottom: 30px;
+        align-items: baseline;
+        gap: 14px;
+      }
+
+      .section-number {
+        margin-bottom: 0;
+      }
+
+      .section-label h2 {
+        font-size: 30px;
+      }
+
+      .toolkit {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .project summary {
+        grid-template-columns: 32px minmax(0, 1fr) 22px;
+        gap: 12px;
+      }
+
+      .project-year {
+        display: none;
+      }
+
+      .project-title {
+        font-size: 30px;
+      }
+
+      .project-detail {
+        padding: 0 0 26px 44px;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .project-role {
+        grid-column: auto;
+      }
+
+      .experience-row {
+        grid-template-columns: 120px minmax(0, 1fr);
+        gap: 14px 20px;
+      }
+
+      .experience-row > p {
+        grid-column: 2;
+      }
+
+      .contact {
+        display: block;
+        padding: 54px 0;
+        scroll-margin-top: 112px;
+      }
+
+      .contact-intro h2 {
+        font-size: clamp(46px, 12vw, 68px);
+      }
+
+      .contact-intro p {
+        font-size: 16px;
+      }
+
+      .contact-action {
+        margin-top: 36px;
+        padding-top: 26px;
+        padding-left: 0;
+        border-top: 1px solid var(--rule);
+        border-left: 0;
+      }
+
+      .site-footer {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links {
+        gap: 10px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .hero-kicker {
+        font-size: 10px;
+      }
+
+      .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .hero-aside {
+        grid-template-columns: 1fr;
+      }
+
+      .about-lead {
+        font-size: 30px;
+      }
+
+      .project summary {
+        grid-template-columns: 26px minmax(0, 1fr) 20px;
+        gap: 9px;
+      }
+
+      .project-title {
+        font-size: 27px;
+      }
+
+      .project-summary {
+        font-size: 14px;
+      }
+
+      .project-detail {
+        padding-left: 0;
+      }
+
+      .experience-row {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-row > p {
+        grid-column: auto;
+      }
+
+      .contact-buttons {
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .contact-buttons .primary-link,
+      .contact-buttons .secondary-button {
+        width: 100%;
+      }
+
+      .site-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .toast {
+        right: 20px;
+        bottom: 20px;
+        left: 20px;
+        max-width: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top">Alex Morgan<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a class="nav-contact" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-main">
+        <div class="hero-kicker"><span class="signal-square" aria-hidden="true"></span>Alex Morgan · Design engineer · Amsterdam</div>
+        <h1 id="hero-title">Calm software for <em>complex</em> work.</h1>
+        <p class="hero-summary">I work between product design and production code, helping research, climate, and infrastructure teams turn complicated workflows into tools people understand.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#work">Read selected work</a>
+          <a class="text-link" href="mailto:hello@alexmorgan.dev">hello@alexmorgan.dev</a>
+        </div>
+      </div>
+      <aside class="hero-aside" aria-label="Current work and availability">
+        <div class="aside-block">
+          <h2 class="aside-title">Currently</h2>
+          <p><strong>Independent design-engineering practice</strong><br>Partnering with early-stage teams from first prototype to production release.</p>
+        </div>
+        <div class="aside-block">
+          <h2 class="aside-title">Availability</h2>
+          <p class="availability"><span class="signal-square" aria-hidden="true"></span><span>Open to selected collaborations worldwide. Typical replies within two working days.</span></p>
+        </div>
+        <div class="aside-block">
+          <h2 class="aside-title">Previously</h2>
+          <p>Lumen Labs<br>Northstar Studio</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section-label"><span class="section-number">01</span><h2 id="about-title">Profile</h2></div>
+      <div class="section-content">
+        <div class="about-intro">
+          <div class="about-copy">
+            <p class="about-lead">I make technical products feel coherent, legible, and quietly capable.</p>
+            <p>For the past six years, I’ve helped teams untangle dense workflows and ship software that holds up beyond the demo. My best work starts with the problem: mapping the real process, building a working prototype, and staying through the details that make it reliable.</p>
+            <p>I care about accessible defaults, readable code, and interfaces that respect people’s attention. I’m most useful when design and engineering decisions need to happen together.</p>
+          </div>
+          <div class="capabilities">
+            <h3>How I can help</h3>
+            <ul class="capability-list">
+              <li><span>01</span>Product framing and working prototypes</li>
+              <li><span>02</span>Interface design and design systems</li>
+              <li><span>03</span>Frontend architecture and accessibility</li>
+              <li><span>04</span>Data-heavy workflows and visualization</li>
+            </ul>
+          </div>
+        </div>
+        <div class="toolkit"><strong>Daily toolkit</strong><p>TypeScript, React, Next.js, Node.js, D3, Figma, Playwright, and a well-used notebook.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="section-label"><span class="section-number">02</span><h2 id="work-title">Selected work</h2></div>
+      <div class="section-content">
+        <div class="project-list">
+          <details class="project">
+            <summary>
+              <span class="project-number">01</span>
+              <span><span class="project-title">Relay</span><span class="project-summary">A shared operating picture for distributed research teams, replacing fragmented weekly updates with one searchable project record.</span></span>
+              <span class="project-year">2025</span>
+              <span class="summary-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="project-detail">
+              <div class="detail-block"><h3>The problem</h3><p>Research leads were reconciling updates from five tools before every Monday review, while useful decisions disappeared inside chat threads.</p></div>
+              <div class="detail-block"><h3>The approach</h3><p>I mapped the reporting workflow, prototyped a structured update format, and built the first responsive web app alongside the engineering team.</p></div>
+              <div class="detail-block"><h3>The result</h3><p>Weekly synthesis dropped from three hours to 25 minutes in a six-week pilot with 18 researchers.</p></div>
+              <p class="project-role"><strong>My role:</strong> Product design, frontend architecture, prototyping · <strong>Team:</strong> 2 engineers, 1 researcher</p>
+            </div>
+          </details>
+
+          <details class="project">
+            <summary>
+              <span class="project-number">02</span>
+              <span><span class="project-title">Fieldnote</span><span class="project-summary">Offline-first field software for environmental researchers working beyond reliable connectivity.</span></span>
+              <span class="project-year">2024</span>
+              <span class="summary-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="project-detail">
+              <div class="detail-block"><h3>The problem</h3><p>Paper forms caused transcription errors, while existing apps assumed a connection that field teams rarely had.</p></div>
+              <div class="detail-block"><h3>The approach</h3><p>We designed around intermittent sync, large touch targets, and gloved use, then tested every flow with researchers before writing the sync engine.</p></div>
+              <div class="detail-block"><h3>The result</h3><p>Teams recorded more than 1,200 observations in the first field trial without losing entries during offline synchronization.</p></div>
+              <p class="project-role"><strong>My role:</strong> UX engineering, interaction design, field research · <strong>Platform:</strong> Responsive web app</p>
+            </div>
+          </details>
+
+          <details class="project">
+            <summary>
+              <span class="project-number">03</span>
+              <span><span class="project-title">Common Components</span><span class="project-summary">An accessible component system shared by three public-interest products with different audiences and constraints.</span></span>
+              <span class="project-year">2023</span>
+              <span class="summary-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="project-detail">
+              <div class="detail-block"><h3>The problem</h3><p>Three product teams had solved the same interface problems in different ways, creating inconsistent and inaccessible experiences.</p></div>
+              <div class="detail-block"><h3>The approach</h3><p>I audited existing patterns, established shared interaction rules, and built documented components with keyboard and screen-reader tests included.</p></div>
+              <div class="detail-block"><h3>The result</h3><p>Forty-two components shipped across three products, with accessibility checks becoming part of every release.</p></div>
+              <p class="project-role"><strong>My role:</strong> Design systems, frontend engineering, documentation · <strong>Adoption:</strong> 3 product teams</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="section-label"><span class="section-number">03</span><h2 id="experience-title">Experience</h2></div>
+      <div class="section-content">
+        <div class="experience-list">
+          <article class="experience-row">
+            <time>2023 — Now</time>
+            <div><h3>Design Engineer</h3><p class="experience-company">Independent · Worldwide</p></div>
+            <p>Design-engineering partner for early-stage teams. Recent engagements include Relay, Fieldnote, and technical audits for data-heavy products.</p>
+          </article>
+          <article class="experience-row">
+            <time>2020 — 2023</time>
+            <div><h3>Senior Frontend Engineer</h3><p class="experience-company">Lumen Labs · Berlin</p></div>
+            <p>Led interface engineering for a real-time collaboration product, built its design system, and reduced interaction latency by 46% across core workflows.</p>
+          </article>
+          <article class="experience-row">
+            <time>2018 — 2020</time>
+            <div><h3>Designer & Developer</h3><p class="experience-company">Northstar Studio · Amsterdam</p></div>
+            <p>Designed and built digital products for cultural and civic clients, and introduced working prototypes into the studio’s proposal process.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-intro">
+        <span class="section-number">04 / Contact</span>
+        <h2 id="contact-title">Have a hard problem? I should talk.</h2>
+        <p>I’m available for selected design-engineering engagements, technical audits, and early-stage prototypes. Bring the messy version; we can find the shape together.</p>
+      </div>
+      <div class="contact-action">
+        <h3 class="aside-title">Start a conversation</h3>
+        <a class="email-link" href="mailto:hello@alexmorgan.dev">hello@alexmorgan.dev</a>
+        <div class="contact-buttons">
+          <a class="primary-link" href="mailto:hello@alexmorgan.dev">Write an email</a>
+          <button class="secondary-button" id="copy-email" type="button" data-email="hello@alexmorgan.dev"><span id="copy-label">Copy email</span></button>
+        </div>
+        <p class="contact-note">Amsterdam · Working worldwide<br>Replies within two working days</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year">2026</span> Alex Morgan. Built with semantic HTML, careful CSS, and minimal JavaScript.</span>
+    <div class="social-links"><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#top">Back to top</a></div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const copyButton = document.getElementById('copy-email');
+    const copyLabel = document.getElementById('copy-label');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    copyButton.addEventListener('click', async () => {
+      const email = copyButton.dataset.email;
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(email);
+        copied = true;
+      } catch (error) {
+        const textArea = document.createElement('textarea');
+        textArea.value = email;
+        textArea.setAttribute('aria-hidden', 'true');
+        textArea.style.position = 'fixed';
+        textArea.style.top = '0';
+        textArea.style.left = '0';
+        textArea.style.opacity = '0';
+        document.body.appendChild(textArea);
+        textArea.select();
+        copied = document.execCommand('copy');
+        textArea.remove();
+      }
+
+      copyLabel.textContent = copied ? 'Copied' : 'Copy failed';
+      toast.textContent = copied ? 'Email copied to clipboard.' : 'Could not copy automatically. Please select the email address above.';
+      toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('is-visible');
+        copyLabel.textContent = 'Copy email';
+      }, copied ? 2400 : 4000);
+    });
+
+    document.getElementById('year').textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>
